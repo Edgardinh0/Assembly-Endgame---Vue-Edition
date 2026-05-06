@@ -1,11 +1,28 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import Header from './components/Header.vue';
+  import LanguagesList from './components/LanguagesList.vue';
+</script>
+
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <main>
+    <Header></Header>
+    <LanguagesList />
+  </main>
 </template>
 
-<style scoped></style>
+
+<style>
+  main {
+    background-color: #262626;
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: Roboto, sans-serif;
+    color: rgba(245, 245, 245, 0.899)
+  }
+</style>
