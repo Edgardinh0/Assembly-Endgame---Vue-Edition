@@ -16,5 +16,20 @@
 <style scoped>
     .language-list {
         display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-wrap: wrap;
+        gap: 10px;
+
+        width: 400px;
+
+        margin: 1rem;
+    }
+
+    span {
+        font-size: 1.3rem;
+        padding: 0.3rem;
+        border-radius: 10px;
     }
 </style>

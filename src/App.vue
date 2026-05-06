@@ -28,6 +28,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
 
     font-family: Roboto, sans-serif;
     color: rgba(245, 245, 245, 0.899)
