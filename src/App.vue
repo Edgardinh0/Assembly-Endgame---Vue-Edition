@@ -1,13 +1,18 @@
 <script setup lang="ts">
   import Header from './components/Header.vue';
   import LanguagesList from './components/LanguagesList.vue';
+  import Letters from './components/Letters.vue';
+  import { ref } from 'vue';
+
+  const word = ref('vueapp')
 </script>
 
 
 <template>
   <main>
-    <Header></Header>
+    <Header />
     <LanguagesList />
+    <Letters :word="word" />
   </main>
 </template>
 
