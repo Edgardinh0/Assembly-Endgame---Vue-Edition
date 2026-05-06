@@ -2,6 +2,7 @@
   import Header from './components/Header.vue';
   import LanguagesList from './components/LanguagesList.vue';
   import Letters from './components/Letters.vue';
+  import Keyboard from './components/Keyboard.vue';
   import { ref } from 'vue';
 
   const word = ref('vueapp')
@@ -13,6 +14,7 @@
     <Header />
     <LanguagesList />
     <Letters :word="word" />
+    <Keyboard />
   </main>
 </template>
 
