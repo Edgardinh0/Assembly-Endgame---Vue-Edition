@@ -2,7 +2,7 @@
 
     const keyboard: string[] = "qwertyuiopasdfghjklzxcvbnm".split("")
 
-    const {guessedLetters, wrongGuesses} = defineProps<{guessedLetters: string[]; wrongGuesses: number}>()
+    const {guessedLetters, wrongGuesses, isGameOver} = defineProps<{guessedLetters: string[]; wrongGuesses: number; isGameOver: boolean}>()
 
     const guessLetter = (letter: string) => {
         !guessedLetters.includes(letter) ? guessedLetters.push(letter) : null
@@ -12,7 +12,7 @@
 
 
 <template>
-    <div class="keyboard">
+    <div class="keyboard" :style="isGameOver ? {pointerEvents: 'none' , opacity: 0.4} : {}">
         <button v-for="letter in keyboard" :key="letter" @click="() => guessLetter(letter)">
             {{ letter }}
         </button>

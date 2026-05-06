@@ -7,13 +7,13 @@
 
   const word = ref<string>('vueapp')
   const guessedLetters = ref<string[]>([])
-  const wrongGuesses = computed(() => {
+  const wrongGuesses = computed<number>(() => {
     return guessedLetters.value.filter(letter => !word.value.includes(letter)).length
   })
   
-  const isGameWon = computed(() => (guessedLetters.value.filter(letter => word.value.includes(letter)).length === word.value.length))
-  const isGameLost = computed(() => (wrongGuesses.value == 8))
-  const isGameOver = computed(() => (isGameLost.value || isGameWon.value))
+  const isGameWon = computed<boolean>(() => (guessedLetters.value.filter(letter => word.value.includes(letter)).length === word.value.length))
+  const isGameLost = computed<boolean>(() => (wrongGuesses.value == 8))
+  const isGameOver = computed<boolean>(() => (isGameLost.value || isGameWon.value))
 
 </script>
 
@@ -23,7 +23,7 @@
     <Header />
     <LanguagesList :wrongGuesses="wrongGuesses"/>
     <Letters :word="word" />
-    <Keyboard :guessedLetters="guessedLetters" :wrongGuesses="wrongGuesses"/>
+    <Keyboard :guessedLetters="guessedLetters" :wrongGuesses="wrongGuesses" :isGameOver="isGameOver"/>
     <button v-show="isGameOver">NewGame</button>
   </main>
 </template>
