@@ -1,12 +1,19 @@
 <script setup lang="ts">
 
     const keyboard: string[] = "qwertyuiopasdfghjklzxcvbnm".split("")
+
+    const {guessedLetters, wrongGuesses} = defineProps<{guessedLetters: string[]; wrongGuesses: number}>()
+
+    const guessLetter = (letter: string) => {
+        !guessedLetters.includes(letter) ? guessedLetters.push(letter) : null
+        console.log(wrongGuesses)
+    }
 </script>
 
 
 <template>
     <div class="keyboard">
-        <button v-for="letter in keyboard" :key="letter">
+        <button v-for="letter in keyboard" :key="letter" @click="() => guessLetter(letter)">
             {{ letter }}
         </button>
     </div>

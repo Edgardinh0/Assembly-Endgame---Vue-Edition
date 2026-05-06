@@ -3,18 +3,28 @@
   import LanguagesList from './components/LanguagesList.vue';
   import Letters from './components/Letters.vue';
   import Keyboard from './components/Keyboard.vue';
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
 
-  const word = ref('vueapp')
+  const word = ref<string>('vueapp')
+  const guessedLetters = ref<string[]>([])
+  const wrongGuesses = computed(() => {
+    return guessedLetters.value.filter(letter => !word.value.includes(letter)).length
+  })
+  
+  const isGameWon = computed(() => (guessedLetters.value.filter(letter => word.value.includes(letter)).length === word.value.length))
+  const isGameLost = computed(() => (wrongGuesses.value == 8))
+  const isGameOver = computed(() => (isGameLost.value || isGameWon.value))
+
 </script>
 
 
 <template>
   <main>
     <Header />
-    <LanguagesList />
+    <LanguagesList :wrongGuesses="wrongGuesses"/>
     <Letters :word="word" />
-    <Keyboard />
+    <Keyboard :guessedLetters="guessedLetters" :wrongGuesses="wrongGuesses"/>
+    <button v-show="isGameOver">NewGame</button>
   </main>
 </template>
 
@@ -23,7 +33,7 @@
   main {
     background-color: #262626;
     width: 100vw;
-    height: 100vh;
+    height: 80%;
 
     display: flex;
     flex-direction: column;
