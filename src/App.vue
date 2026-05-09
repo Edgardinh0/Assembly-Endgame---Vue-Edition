@@ -3,9 +3,10 @@
   import LanguagesList from './components/LanguagesList.vue';
   import Letters from './components/Letters.vue';
   import Keyboard from './components/Keyboard.vue';
+  import { words } from './utils/words';
   import { computed, ref } from 'vue';
 
-  const word = ref<string>('vueapp')
+  const word = ref<string>(getNewWord())
   const guessedLetters = ref<string[]>([])
   const wrongGuesses = computed<number>(() => {
     return guessedLetters.value.filter(letter => !word.value.includes(letter)).length
@@ -15,6 +16,10 @@
   const isGameLost = computed<boolean>(() => (wrongGuesses.value == 8))
   const isGameOver = computed<boolean>(() => (isGameLost.value || isGameWon.value))
 
+  function getNewWord(): string {
+    return words[Math.floor(Math.random() * words.length)] as string
+  }
+
   const handleGuess = (letter: string) => {
     if (!guessedLetters.value.includes(letter)) {
       guessedLetters.value.push(letter)
@@ -23,6 +28,7 @@
 
   const handleNewGame = () => {
     guessedLetters.value = []
+    getNewWord()
   }
 
 </script>
