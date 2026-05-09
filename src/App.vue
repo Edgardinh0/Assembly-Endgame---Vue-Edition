@@ -12,7 +12,7 @@
     return guessedLetters.value.filter(letter => !word.value.includes(letter)).length
   })
   
-  const isGameWon = computed<boolean>(() => (guessedLetters.value.filter(letter => word.value.includes(letter)).length === word.value.length))
+  const isGameWon = computed<boolean>(() => (word.value.split('').every(letter => guessedLetters.value.includes(letter))))
   const isGameLost = computed<boolean>(() => (wrongGuesses.value == 8))
   const isGameOver = computed<boolean>(() => (isGameLost.value || isGameWon.value))
 
@@ -27,9 +27,11 @@
   }
 
   const handleNewGame = () => {
+    word.value = getNewWord();
     guessedLetters.value = []
-    getNewWord()
   }
+
+  console.log(isGameWon.value, word.value, guessedLetters.value)
 
 </script>
 
@@ -38,7 +40,7 @@
   <main>
     <Header />
     <LanguagesList :wrongGuesses="wrongGuesses"/>
-    <Letters :word="word" />
+    <Letters :word="word" :guessedLetters="guessedLetters" :isGameOver="isGameOver" :isGameLost="isGameLost"/>
     <Keyboard 
       :guessedLetters="guessedLetters" 
       :wrongGuesses="wrongGuesses" 
