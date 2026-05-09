@@ -1,12 +1,13 @@
 <script setup lang="ts">
 
+    const emit = defineEmits(['guess-letter'])
+
     const keyboard: string[] = "qwertyuiopasdfghjklzxcvbnm".split("")
 
     const {guessedLetters, wrongGuesses, isGameOver} = defineProps<{guessedLetters: string[]; wrongGuesses: number; isGameOver: boolean}>()
 
     const guessLetter = (letter: string) => {
-        !guessedLetters.includes(letter) ? guessedLetters.push(letter) : null
-        console.log(wrongGuesses)
+        emit('guess-letter', letter)
     }
 </script>
 

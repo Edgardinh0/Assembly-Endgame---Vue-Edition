@@ -15,6 +15,16 @@
   const isGameLost = computed<boolean>(() => (wrongGuesses.value == 8))
   const isGameOver = computed<boolean>(() => (isGameLost.value || isGameWon.value))
 
+  const handleGuess = (letter: string) => {
+    if (!guessedLetters.value.includes(letter)) {
+      guessedLetters.value.push(letter)
+    }
+  }
+
+  const handleNewGame = () => {
+    guessedLetters.value = []
+  }
+
 </script>
 
 
@@ -23,8 +33,13 @@
     <Header />
     <LanguagesList :wrongGuesses="wrongGuesses"/>
     <Letters :word="word" />
-    <Keyboard :guessedLetters="guessedLetters" :wrongGuesses="wrongGuesses" :isGameOver="isGameOver"/>
-    <button v-show="isGameOver">NewGame</button>
+    <Keyboard 
+      :guessedLetters="guessedLetters" 
+      :wrongGuesses="wrongGuesses" 
+      :isGameOver="isGameOver"
+      @guess-letter="handleGuess"
+    />
+    <button class="new-game-button" v-show="isGameOver" @click="handleNewGame">NewGame</button>
   </main>
 </template>
 
@@ -42,5 +57,16 @@
 
     font-family: Roboto, sans-serif;
     color: rgba(245, 245, 245, 0.899)
+  }
+
+  .new-game-button {
+    border: none;
+    font-family: Roboto, sans-serif;
+    font-size: 1.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    background-color: rgba(79, 248, 127, 0.864);
+    font-weight: 500;
   }
 </style>
